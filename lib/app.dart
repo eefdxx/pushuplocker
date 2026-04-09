@@ -6,6 +6,9 @@ import 'features/lock/pages/home_page.dart';
 import 'features/lock/pages/lock_screen_page.dart';
 import 'features/lock/services/app_lock_service.dart';
 import 'features/lock/models/lock_config.dart';
+import 'features/me/pages/me_page.dart';
+import 'features/me/services/user_profile_service.dart';
+
 
 class PushUpLockerApp extends StatefulWidget {
   const PushUpLockerApp({super.key});
@@ -21,6 +24,10 @@ class _PushUpLockerAppState extends State<PushUpLockerApp> {
 
   /// Shared AppLockService instance passed down to HomePage.
   final _appLockService = AppLockService();
+
+  /// User Profile Service for tracking push ups
+  final _userProfileService = UserProfileService();
+
 
   /// Prevents stacking multiple LockScreenPages when the service fires quickly.
   bool _lockScreenVisible = false;
@@ -62,7 +69,8 @@ class _PushUpLockerAppState extends State<PushUpLockerApp> {
 
     _lockScreenVisible = true;
 
-    final controller = LockController()..startLock(config);
+    final selectedConfig = config;
+    final controller = LockController()..startLock(selectedConfig);
 
     // Use PageRouteBuilder to eliminate sliding animation (instant takeover)
     final route = PageRouteBuilder<bool>(
@@ -76,6 +84,7 @@ class _PushUpLockerAppState extends State<PushUpLockerApp> {
       _navigatorKey.currentState?.push<bool>(route).then((didUnlock) {
         _lockScreenVisible = false;
         if (didUnlock == true) {
+          _userProfileService.addPushUps(selectedConfig.targetPushUps);
           NativeBridge.reportUnlocked(packageName);
           NativeBridge.sendToBackground();
         }
@@ -99,7 +108,51 @@ class _PushUpLockerAppState extends State<PushUpLockerApp> {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       navigatorKey: _navigatorKey,
-      home: HomePage(appLockService: _appLockService),
+      home: MainShell(appLockService: _appLockService),
     );
   }
 }
+
+class MainShell extends StatefulWidget {
+  final AppLockService appLockService;
+  const MainShell({super.key, required this.appLockService});
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  int _currentIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [
+      HomePage(appLockService: widget.appLockService),
+      const MePage(),
+    ];
+
+    return Scaffold(
+      body: IndexedStack(
+        index: _currentIndex,
+        children: pages,
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _currentIndex,
+        onDestinationSelected: (index) => setState(() => _currentIndex = index),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home_rounded),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline_rounded),
+            selectedIcon: Icon(Icons.person_rounded),
+            label: 'Me',
+          ),
+        ],
+      ),
+    );
+  }
+}
+

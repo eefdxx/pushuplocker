@@ -23,15 +23,20 @@ Jika Anda belum pernah menggunakan Flutter, ikuti langkah ini dari nol:
     *   **Install via USB** (Optional)
     *   **USB Debugging (Security Settings)** (Penting jika Anda menggunakan Xiaomi/MIUI).
 
-### 3. Jalankan Aplikasi
+### 3. Masalah "Symlink Support" (Penting!)
+Jika Anda menggunakan Windows, kini aplikasi memerlukan **Developer Mode** aktif untuk memproses plugin (seperti penyimpanan data profil):
+1. Buka **Settings** di Windows.
+2. Cari dan masuk ke **Privacy & Security** -> **For developers**.
+3. Aktifkan (On) **Developer Mode**.
+
+### 4. Jalankan Aplikasi
 1.  **Download project ini** (Download ZIP atau gunakan `git clone`).
 2.  Buka folder project di terminal (PowerShell/CMD).
 3.  Ketik perintah berikut:
     ```bash
     flutter pub get
-    flutter run
     ```
-4.  Pilih perangkat HP Anda saat diminta.
+4.  Pastikan HP terhubung, lalu ketik `flutter run` atau tekan **F5** di VS Code.
 
 ---
 
@@ -47,6 +52,15 @@ Agar aplikasi tidak dimatikan oleh sistem Android, lakukan **Setup Wajib** di me
 ## 📜 Log Perkembangan Proyek (Changelog)
 
 Berikut adalah riwayat pengembangan fitur dan perbaikan bug:
+
+### **[v1.3.0] - 2026-04-09 (Phase 4: Personal Dashboard & Fitness Tracking)**
+*   **Fitur Baru: Section "Me" (Dashboard)** — Pemantauan aktivitas push-up harian secara visual dengan ring progress.
+*   **Fitur Baru: Profil Pengguna & Target Kustom** — Pengaturan Tinggi Badan, Berat Badan, Usia, dan **Target Push-Up Harian** pribadi.
+*   **Fitur Baru: Pelacakan Kalori** — Estimasi pembakaran kalori otomatis berdasarkan profil fisik pengguna (Formula MET).
+*   **Fitur Baru: Real-time Data Sync** — Sinkronisasi statistik instan antara Lock Screen dan Dashboard menggunakan `ValueNotifier`.
+*   **Pembaruan Visual: Premium Dark Fitness Theme** — Antarmuka seragam bertema gelap premium untuk Home, Lock Screen, dan Dashboard.
+*   **Pembaruan Visual: Navigasi Bottom Bar** — Integrasi navigasi bawah yang modern dan responsif.
+*   **Perbaikan Bug:** Perbaikan *null-safety* pada mekanisme penarikan konfigurasi aplikasi selama proses kunci.
 
 ### **[v1.2.0] - 2026-04-09 (Phase 3: Multi-App Support)**
 *   **Fitur Baru:** Dukungan mengunci banyak aplikasi sekaligus (**Multi-App Selection**).

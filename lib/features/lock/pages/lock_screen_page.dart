@@ -77,24 +77,26 @@ class _LockScreenPageState extends State<LockScreenPage>
                 Row(
                   children: [
                     const Spacer(),
-                    Chip(
-                      label: Text(
-                        isUnlocked ? 'Unlocked' : 'Locked',
-                        style: TextStyle(
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: isUnlocked
+                            ? Colors.green.withOpacity(0.1)
+                            : Colors.red.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
                           color: isUnlocked
-                              ? Colors.green.shade800
-                              : Colors.red.shade800,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 12,
+                              ? Colors.green.withOpacity(0.3)
+                              : Colors.red.withOpacity(0.3),
                         ),
                       ),
-                      backgroundColor: isUnlocked
-                          ? Colors.green.shade50
-                          : Colors.red.shade50,
-                      side: BorderSide(
-                        color: isUnlocked
-                            ? Colors.green.shade200
-                            : Colors.red.shade200,
+                      child: Text(
+                        isUnlocked ? 'Unlocked' : 'Locked',
+                        style: TextStyle(
+                          color: isUnlocked ? Colors.greenAccent : Colors.redAccent,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
                       ),
                     ),
                   ],
@@ -110,8 +112,7 @@ class _LockScreenPageState extends State<LockScreenPage>
                         : Icons.lock_rounded,
                     key: ValueKey(isUnlocked),
                     size: 80,
-                    color:
-                        isUnlocked ? Colors.green : colorScheme.onSurfaceVariant,
+                    color: isUnlocked ? Colors.greenAccent : Colors.white.withOpacity(0.8),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -144,10 +145,8 @@ class _LockScreenPageState extends State<LockScreenPage>
                         child: CircularProgressIndicator(
                           value: progress,
                           strokeWidth: 14,
-                          backgroundColor: colorScheme.surfaceContainerHighest,
-                          color: isUnlocked
-                              ? Colors.green
-                              : colorScheme.primary,
+                          backgroundColor: Colors.white.withOpacity(0.05),
+                          color: isUnlocked ? Colors.greenAccent : colorScheme.primary,
                           strokeCap: StrokeCap.round,
                         ),
                       ),
@@ -159,15 +158,15 @@ class _LockScreenPageState extends State<LockScreenPage>
                             style: TextStyle(
                               fontSize: 52,
                               fontWeight: FontWeight.w800,
-                              color: isUnlocked
-                                  ? Colors.green
-                                  : colorScheme.onSurface,
+                              color: isUnlocked ? Colors.greenAccent : Colors.white,
                             ),
                           ),
                           Text(
-                            'dari ${_controller.target}',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: colorScheme.onSurfaceVariant,
+                            'DARI ${_controller.target}',
+                            style: TextStyle(
+                              color: Colors.white.withOpacity(0.5),
+                              fontSize: 12,
+                              letterSpacing: 1.5,
                             ),
                           ),
                         ],
@@ -179,11 +178,11 @@ class _LockScreenPageState extends State<LockScreenPage>
 
                 Text(
                   isUnlocked
-                      ? '🎉 Target tercapai!'
+                      ? '🎉 Target Tercapai!'
                       : '${_controller.remaining} push up lagi',
                   style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: isUnlocked ? Colors.green : null,
+                    fontWeight: FontWeight.bold,
+                    color: isUnlocked ? Colors.greenAccent : Colors.white,
                   ),
                 ),
                 const Spacer(),
@@ -203,17 +202,13 @@ class _LockScreenPageState extends State<LockScreenPage>
                       height: 64,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20),
-                        color: isUnlocked
-                            ? Colors.green
-                            : colorScheme.primary,
+                        color: isUnlocked ? Colors.greenAccent : colorScheme.primary,
                         boxShadow: [
                           BoxShadow(
-                            color: (isUnlocked
-                                    ? Colors.green
-                                    : colorScheme.primary)
-                                .withOpacity(0.35),
-                            blurRadius: 16,
-                            offset: const Offset(0, 6),
+                            color: (isUnlocked ? Colors.greenAccent : colorScheme.primary)
+                                .withOpacity(0.2),
+                            blurRadius: 20,
+                            offset: const Offset(0, 10),
                           ),
                         ],
                       ),

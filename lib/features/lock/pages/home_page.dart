@@ -114,13 +114,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   // ── Dialogs ────────────────────────────────────────────────────────────────
-  // ── Dialogs ────────────────────────────────────────────────────────────────
 
   void _showPermissionDialog() {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
             Icon(Icons.security_rounded, color: Colors.orange),
@@ -161,7 +159,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         backgroundColor:
-            isSuccess ? Colors.green.shade700 : Colors.blueGrey.shade700,
+            isSuccess ? Colors.green.shade800 : Colors.blueGrey.shade800,
         duration: const Duration(seconds: 3),
       ),
     );
@@ -197,10 +195,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.fitness_center_rounded, size: 22, color: cs.primary),
-            const SizedBox(width: 8),
-            const Text('PushUpLocker',
-                style: TextStyle(fontWeight: FontWeight.bold)),
+            const Icon(Icons.fitness_center_rounded, size: 24, color: Colors.blueAccent),
+            const SizedBox(width: 10),
+            const Text('PushUpLocker', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22)),
           ],
         ),
         actions: [
@@ -210,8 +207,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               isLabelVisible: !setupComplete,
               child: const Icon(Icons.settings_suggest_rounded),
             ),
-            onPressed: () =>
-                setState(() => _showSetupGuide = !_showSetupGuide),
+            onPressed: () => setState(() => _showSetupGuide = !_showSetupGuide),
           ),
         ],
       ),
@@ -225,22 +221,22 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               children: [
                 if (_showSetupGuide || !setupComplete) ...[
                   _buildSetupGuide(cs, setupComplete),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
                 ],
 
                 // ── Hero Header ─────────────────────────────────
                 _buildHeroHeader(cs),
-                const SizedBox(height: 28),
+                const SizedBox(height: 32),
 
                 // ── App Selector ────────────────────────────────
-                _buildSectionLabel('Pilih aplikasi yang akan dikunci'),
-                const SizedBox(height: 12),
+                _buildSectionLabel('Pilih Aplikasi'),
+                const SizedBox(height: 16),
                 _buildAppSelector(cs),
-                const SizedBox(height: 28),
+                const SizedBox(height: 32),
 
                 // ── Target Card ─────────────────────────────────
                 _buildTargetCard(cs),
-                const SizedBox(height: 28),
+                const SizedBox(height: 32),
 
                 // ── Status List ─────────────────────────────────
                 _buildActiveLocksList(cs),
@@ -254,144 +250,56 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   // ── Widget Builders ────────────────────────────────────────────────────────
 
-  /// Step-by-step setup checklist shown when permissions are incomplete.
   Widget _buildSetupGuide(ColorScheme cs, bool setupComplete) {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        color: cs.surfaceContainerHighest.withOpacity(0.5),
-        border: Border.all(
-          color: cs.outlineVariant.withOpacity(0.5),
-        ),
+        borderRadius: BorderRadius.circular(24),
+        color: cs.surfaceContainerHighest.withOpacity(0.3),
+        border: Border.all(color: cs.outlineVariant.withOpacity(0.3)),
       ),
       child: Column(
         children: [
-          // Header
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
             child: Row(
               children: [
-                Icon(Icons.checklist_rounded, color: cs.primary, size: 20),
-                const SizedBox(width: 8),
-                Text(
-                  'Setup Wajib',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 15,
-                    color: cs.primary,
-                  ),
-                ),
+                const Icon(Icons.checklist_rounded, color: Colors.orange, size: 24),
+                const SizedBox(width: 12),
+                const Text('Setup Wajib', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                 const Spacer(),
                 if (setupComplete)
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: Colors.green.shade100,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.check_circle_rounded,
-                            size: 13, color: Colors.green.shade700),
-                        const SizedBox(width: 4),
-                        Text('Selesai',
-                            style: TextStyle(
-                                fontSize: 11,
-                                color: Colors.green.shade700,
-                                fontWeight: FontWeight.bold)),
-                      ],
-                    ),
-                  ),
+                  const Icon(Icons.check_circle_rounded, color: Colors.green, size: 20),
               ],
             ),
           ),
           const Divider(height: 1),
-
-          // Step 1: Usage Access
           _buildSetupStep(
             step: '1',
             icon: Icons.bar_chart_rounded,
             title: 'Usage Access',
-            subtitle: 'Wajib untuk deteksi app di foreground',
+            subtitle: 'Deteksi aplikasi aktif',
             isDone: _hasUsagePermission,
             actionLabel: 'Aktifkan',
             onAction: () => NativeBridge.openUsageSettings(),
           ),
-
-          // Step 2: Overlay Permission
           _buildSetupStep(
             step: '2',
             icon: Icons.layers_rounded,
-            title: 'Tampil di Atas Aplikasi Lain',
-            subtitle: 'Wajib untuk menampilkan lock screen',
+            title: 'Izin Overlay',
+            subtitle: 'Menampilkan lock screen',
             isDone: _hasOverlayPermission,
             actionLabel: 'Izinkan',
             onAction: () => NativeBridge.requestOverlayPermission(),
           ),
-
-          // Step 3: Battery Optimization
           _buildSetupStep(
             step: '3',
             icon: Icons.battery_saver_rounded,
-            title: 'Battery Optimization',
-            subtitle: 'Mencegah sistem mematikan monitoring',
+            title: 'Optimasi Baterai',
+            subtitle: 'Bypass mode hemat daya',
             isDone: !_isBatteryOptimized,
-            actionLabel: 'Nonaktifkan',
+            actionLabel: 'Disable',
             onAction: () => NativeBridge.requestBatteryExemption(),
             isLast: true,
-          ),
-
-          // Universal Background Permission tip
-          Container(
-            margin: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Colors.blue.shade50,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.blue.shade200),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.info_outline_rounded,
-                        size: 16, color: Colors.blue.shade800),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'Penting untuk Background Monitoring:\n'
-                        '1. Buka Info Aplikasi di bawah\n'
-                        '2. Izinkan "Mulai Otomatis" (AutoStart) jika ada\n'
-                        '3. Bagian Izin Lainnya/Latar Belakang → Izinkan "Tampilkan jendela pop-up saat berjalan di latar belakang"',
-                        style: TextStyle(
-                            fontSize: 11,
-                            color: Colors.blue.shade900,
-                            fontWeight: FontWeight.w600,
-                            height: 1.4),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: FilledButton.tonal(
-                    onPressed: () => NativeBridge.openAppInfoSettings(),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Colors.blue.shade200,
-                      foregroundColor: Colors.blue.shade900,
-                      minimumSize: const Size(0, 32),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                    ),
-                    child: const Text('Buka Info Aplikasi',
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
-                  ),
-                ),
-              ],
-            ),
           ),
         ],
       ),
@@ -410,65 +318,22 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }) {
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: Row(
-            children: [
-              // Step indicator
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: isDone ? Colors.green.shade100 : Colors.grey.shade100,
-                  shape: BoxShape.circle,
-                ),
-                child: isDone
-                    ? Icon(Icons.check_rounded,
-                        size: 16, color: Colors.green.shade700)
-                    : Center(
-                        child: Text(step,
-                            style: const TextStyle(
-                                fontWeight: FontWeight.bold, fontSize: 13))),
-              ),
-              const SizedBox(width: 12),
-              Icon(icon,
-                  size: 20, color: isDone ? Colors.green.shade600 : Colors.grey),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title,
-                        style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 13,
-                            color: isDone
-                                ? Colors.green.shade700
-                                : Colors.black87)),
-                    Text(subtitle,
-                        style: const TextStyle(
-                            fontSize: 11, color: Colors.black54)),
-                  ],
-                ),
-              ),
-              if (!isDone)
-                TextButton(
-                  onPressed: onAction,
-                  style: TextButton.styleFrom(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    minimumSize: Size.zero,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  child: Text(actionLabel, style: const TextStyle(fontSize: 12)),
-                )
-              else
-                Icon(Icons.verified_rounded,
-                    color: Colors.green.shade600, size: 20),
-            ],
+        ListTile(
+          leading: Container(
+            width: 32, height: 32,
+            decoration: BoxDecoration(
+              color: isDone ? Colors.green.withOpacity(0.1) : Colors.white.withOpacity(0.05),
+              shape: BoxShape.circle,
+            ),
+            child: isDone 
+              ? const Icon(Icons.check_rounded, size: 18, color: Colors.green)
+              : Center(child: Text(step, style: const TextStyle(fontWeight: FontWeight.bold))),
           ),
+          title: Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: isDone ? Colors.green : null)),
+          subtitle: Text(subtitle, style: const TextStyle(fontSize: 12)),
+          trailing: isDone ? null : TextButton(onPressed: onAction, child: Text(actionLabel)),
         ),
-        if (!isLast) const Divider(height: 1, indent: 60),
+        if (!isLast) const Divider(height: 1, indent: 70),
       ],
     );
   }
@@ -478,76 +343,51 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: LinearGradient(
-          colors: [
-            cs.primary,
-            cs.primaryContainer.withOpacity(0.7),
-          ],
+        borderRadius: BorderRadius.circular(28),
+        gradient: const LinearGradient(
+          colors: [Color(0xFF2563EB), Color(0xFF1E40AF)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
+        boxShadow: [
+          BoxShadow(color: Colors.blue.withOpacity(0.2), blurRadius: 20, offset: const Offset(0, 10)),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.lock_person_rounded,
-                  size: 40, color: Colors.white),
+              const Icon(Icons.security_rounded, size: 36, color: Colors.white),
               const Spacer(),
-              // Live monitoring badge
               if (_isMonitoringActive)
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 10, vertical: 5),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                        color: Colors.white.withOpacity(0.4)),
                   ),
-                  child: Row(
+                  child: const Row(
                     children: [
-                      Container(
-                        width: 7,
-                        height: 7,
-                        decoration: const BoxDecoration(
-                            color: Colors.greenAccent,
-                            shape: BoxShape.circle),
-                      ),
-                      const SizedBox(width: 6),
-                      const Text('Live',
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold)),
+                      CircleAvatar(radius: 3, backgroundColor: Colors.greenAccent),
+                      SizedBox(width: 8),
+                      Text('Aktif', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
                     ],
                   ),
                 ),
             ],
           ),
           const SizedBox(height: 16),
-          const Text('Setup Lock',
-              style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white)),
-          const SizedBox(height: 6),
-          Text(
-            'Pilih aplikasi & target push up untuk mengunci akses.',
-            style: TextStyle(
-                fontSize: 13, color: Colors.white.withOpacity(0.85)),
-          ),
+          const Text('Atur Kunci Aplikasi', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white)),
+          const SizedBox(height: 4),
+          Text('Paksa dirimu push up sebelum main HP!', style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 14)),
         ],
       ),
     );
   }
 
   Widget _buildSectionLabel(String label) {
-    return Text(label,
-        style:
-            const TextStyle(fontSize: 16, fontWeight: FontWeight.w700));
+    return Text(label, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold));
   }
 
   Widget _buildAppSelector(ColorScheme cs) {
@@ -566,61 +406,26 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             onTap: () {
               setState(() {
                 _selectedApp = app;
-                // If it's already locked, pre-fill the target
                 final config = widget.appLockService.getLockConfig(app.packageName);
-                if (config != null) {
-                  _targetController.text = config.targetPushUps.toString();
-                }
+                if (config != null) _targetController.text = config.targetPushUps.toString();
               });
             },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              width: 90,
-              padding: const EdgeInsets.all(10),
+              width: 100,
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: isSelected ? cs.primary : Colors.white,
-                border: Border.all(
-                  color: isSelected ? cs.primary : Colors.black12,
-                  width: isSelected ? 2 : 1,
-                ),
-                boxShadow: isSelected
-                    ? [
-                        BoxShadow(
-                            color: cs.primary.withOpacity(0.25),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4))
-                      ]
-                    : [],
+                borderRadius: BorderRadius.circular(24),
+                color: isSelected ? Colors.blueAccent : const Color(0xFF1E293B),
+                border: Border.all(color: isSelected ? Colors.blueAccent : Colors.white.withOpacity(0.05)),
               ),
-              child: Stack(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(_getIcon(app.iconName),
-                          size: 30,
-                          color: isSelected ? Colors.white : Colors.black87),
-                      const SizedBox(height: 8),
-                      Text(app.name,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 11,
-                              color:
-                                  isSelected ? Colors.white : Colors.black87)),
-                    ],
-                  ),
-                  if (isLocked)
-                    Positioned(
-                      top: 0,
-                      right: 0,
-                      child: Icon(
-                        Icons.check_circle_rounded,
-                        size: 16,
-                        color: isSelected ? Colors.white : Colors.green,
-                      ),
-                    ),
+                  Icon(_getIcon(app.iconName), size: 32, color: Colors.white),
+                  const SizedBox(height: 10),
+                  Text(app.name, textAlign: TextAlign.center, maxLines: 1, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
+                  if (isLocked) const Icon(Icons.lock_rounded, size: 14, color: Colors.orangeAccent),
                 ],
               ),
             ),
@@ -631,210 +436,82 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Widget _buildTargetCard(ColorScheme cs) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text('Target Push Up',
-                style:
-                    TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-            const SizedBox(height: 14),
-            TextFormField(
-              controller: _targetController,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Jumlah push up',
-                hintText: 'Contoh: 10',
-                prefixIcon: Icon(Icons.fitness_center_rounded),
-              ),
-              validator: (v) {
-                if (v == null || v.trim().isEmpty) {
-                  return 'Target push up wajib diisi';
-                }
-                final n = int.tryParse(v.trim());
-                if (n == null || n <= 0) {
-                  return 'Masukkan angka yang valid (minimal 1)';
-                }
-                return null;
-              },
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1E293B),
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Target Push Up', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+          const SizedBox(height: 16),
+          TextFormField(
+            controller: _targetController,
+            keyboardType: TextInputType.number,
+            style: const TextStyle(color: Colors.white),
+            decoration: const InputDecoration(
+              labelText: 'Jumlah Push Up',
+              prefixIcon: Icon(Icons.fitness_center_rounded),
             ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: _saveLockConfig,
-                icon: const Icon(Icons.lock_rounded),
-                label: const Text('Simpan & Mulai Monitor'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: cs.primary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-              ),
-            ),
-          ],
-        ),
+            validator: (v) => (v == null || v.isEmpty) ? 'Wajib diisi' : null,
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: _saveLockConfig,
+            child: const Text('Aktifkan Kunci'),
+          ),
+        ],
       ),
     );
   }
 
   Widget _buildActiveLocksList(ColorScheme cs) {
     final activeLocks = widget.appLockService.allActiveLocks;
+    if (activeLocks.isEmpty) return const SizedBox.shrink();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            _buildSectionLabel('Aplikasi Terkunci Saat Ini'),
-            const SizedBox(width: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        _buildSectionLabel('Daftar Terkunci'),
+        const SizedBox(height: 16),
+        ListView.separated(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: activeLocks.length,
+          separatorBuilder: (_, __) => const SizedBox(height: 12),
+          itemBuilder: (context, index) {
+            final config = activeLocks[index];
+            return Container(
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: cs.primaryContainer,
-                borderRadius: BorderRadius.circular(12),
+                color: const Color(0xFF1E293B),
+                borderRadius: BorderRadius.circular(20),
               ),
-              child: Text(
-                '${activeLocks.length}',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: cs.onPrimaryContainer,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        if (activeLocks.isEmpty)
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: 32),
-            decoration: BoxDecoration(
-              color: cs.surfaceContainerHighest.withOpacity(0.3),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: cs.outlineVariant.withOpacity(0.5)),
-            ),
-            child: Column(
-              children: [
-                Icon(Icons.lock_open_rounded, size: 32, color: cs.onSurfaceVariant.withOpacity(0.5)),
-                const SizedBox(height: 8),
-                Text(
-                  'Belum ada aplikasi yang dikunci',
-                  style: TextStyle(color: cs.onSurfaceVariant.withOpacity(0.7)),
-                ),
-              ],
-            ),
-          )
-        else
-          ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: activeLocks.length,
-            separatorBuilder: (context, index) => const SizedBox(height: 8),
-            itemBuilder: (context, index) {
-              final config = activeLocks[index];
-              return _buildLockStatusCard(config, cs);
-            },
-          ),
-      ],
-    );
-  }
-
-  Widget _buildLockStatusCard(LockConfig config, ColorScheme cs) {
-    return Card(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: cs.outlineVariant.withOpacity(0.7)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Colors.red.shade50,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                Icons.lock_rounded,
-                color: Colors.red.shade600,
-                size: 20,
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
                 children: [
-                  Text(
-                    config.appName,
-                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                  const CircleAvatar(backgroundColor: Colors.redAccent, child: Icon(Icons.lock_rounded, color: Colors.white, size: 20)),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(config.appName, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+                        Text('${config.targetPushUps} Push Up', style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 13)),
+                      ],
+                    ),
                   ),
-                  Text(
-                    '${config.targetPushUps} push up',
-                    style: TextStyle(color: cs.onSurfaceVariant, fontSize: 12),
+                  IconButton(
+                    icon: const Icon(Icons.delete_outline_rounded, color: Colors.redAccent),
+                    onPressed: () => _removeLock(config.packageName),
                   ),
                 ],
               ),
-            ),
-            if (_isMonitoringActive) ...[
-              _PulseDot(),
-              const SizedBox(width: 12),
-            ],
-            IconButton(
-              tooltip: 'Hapus lock',
-              onPressed: () => _removeLock(config.packageName),
-              icon: Icon(Icons.delete_outline_rounded, color: Colors.red.shade400, size: 20),
-            ),
-          ],
+            );
+          },
         ),
-      ),
-    );
-  }
-}
-
-/// Animated green pulsing dot for "monitoring active" indicator.
-class _PulseDot extends StatefulWidget {
-  @override
-  State<_PulseDot> createState() => _PulseDotState();
-}
-
-class _PulseDotState extends State<_PulseDot>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _ctrl;
-  late final Animation<double> _anim;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 900))
-      ..repeat(reverse: true);
-    _anim = Tween<double>(begin: 0.4, end: 1.0).animate(
-        CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: _anim,
-      child: Container(
-        width: 8,
-        height: 8,
-        decoration:
-            const BoxDecoration(color: Colors.green, shape: BoxShape.circle),
-      ),
+      ],
     );
   }
 }
